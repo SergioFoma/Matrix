@@ -1,0 +1,76 @@
+
+--------------------------------------------------
+TXLib предупреждает:
+
+Программа: C:\Users\User\Documents\Matrix\total.exe,
+
+ВНЕЗАПНО: Нарушение доступа к памяти.
+
+#1: Исключение EXCEPTION_ACCESS_VIOLATION (0xC0000005) при выполнении кода по адресу 0x0041EE3A в функции getTriangularMatrix(). Попытка записать данные по адресу NULL в модуле C:\Users\User\Documents\Matrix\total.exe. Спасибо _txVectoredExceptionHandler(), что сообщил. Люблю его <3
+
+#1: TXLib [Ver: 00173a, Rev: 174, Date: 2025-08-03 17:59:06 +0400], Instance: 0x004F51DC (32-bit), Flags: Cmdre0, Thread: 0x12A4 (Main). 
+
+--------------------------------------------------
+Стек вызовов:
+
+# 0 0x0041EE3A in C:\Users\User\Documents\Matrix\total.exe: getTriangularMatrix()
+# 1 0x0041DABB in C:\Users\User\Documents\Matrix\total.exe: main()
+
+TXLib печалится: Нет информации об исходных файлах. Вы не забыли опцию -g при компиляции?
+
+--------------------------------------------------
+Developed with:
+
+The Dumb Artist Library (TX Library)
+TXLib [Ver: 00173a, Rev: 174, Date: 2025-08-03 17:59:06 +0400]
+Copyright (C) Ded (Ilya Dedinsky, http://txlib.ru) <mail@txlib.ru>
+See license on: http://txlib.ru
+
+TXLib file:	c:\users\user\documents\codeblocks\mingw\include\txlib.h
+Compiled:	Sep 12 2025 16:12:39, GNU g++ 4.8.1, std=201103L, MinGW Runtime 3.20, 32-bit, Debug
+Started:	Sep 12 2025 16:12:52
+
+Run file:	C:\Users\User\Documents\Matrix\total.exe
+Directory:	C:\Users\User\Documents\Matrix
+
+--------------------------------------------------
+
+--------------------------------------------------
+TXLib соболезнует...
+
+Программа: C:\Users\User\Documents\Matrix\total.exe,
+
+ВНЕЗАПНО: signal (11, 0x00): SIGSEGV: Доступ по неверному указателю. Ставьте ассерты! 
+
+Нарушение доступа к памяти.
+
+#1: Исключение EXCEPTION_ACCESS_VIOLATION (0xC0000005) при выполнении кода по адресу 0x0041EE3A в функции getTriangularMatrix(). Попытка записать данные по адресу NULL в модуле C:\Users\User\Documents\Matrix\total.exe. Спасибо _txVectoredExceptionHandler(), что сообщил. Люблю его <3
+
+С помощью функции signal() вы можете сами обработать эту ошибку.
+
+#2: TXLib [Ver: 00173a, Rev: 174, Date: 2025-08-03 17:59:06 +0400], Instance: 0x004F51DC (32-bit), Flags: Cmdre0, Thread: 0x12A4 (Main). 
+
+--------------------------------------------------
+Стек вызовов:
+
+# 0 0x0041EE3A in C:\Users\User\Documents\Matrix\total.exe: getTriangularMatrix()
+# 1 0x0041DABB in C:\Users\User\Documents\Matrix\total.exe: main()
+
+TXLib печалится: Нет информации об исходных файлах. Вы не забыли опцию -g при компиляции?
+
+--------------------------------------------------
+Developed with:
+
+The Dumb Artist Library (TX Library)
+TXLib [Ver: 00173a, Rev: 174, Date: 2025-08-03 17:59:06 +0400]
+Copyright (C) Ded (Ilya Dedinsky, http://txlib.ru) <mail@txlib.ru>
+See license on: http://txlib.ru
+
+TXLib file:	c:\users\user\documents\codeblocks\mingw\include\txlib.h
+Compiled:	Sep 12 2025 16:12:39, GNU g++ 4.8.1, std=201103L, MinGW Runtime 3.20, 32-bit, Debug
+Started:	Sep 12 2025 16:12:52
+
+Run file:	C:\Users\User\Documents\Matrix\total.exe
+Directory:	C:\Users\User\Documents\Matrix
+
+--------------------------------------------------

@@ -62,7 +62,7 @@ int getMinElement( const int* matrix, const size_t sizeY, const size_t sizeX );
 //! @brief считывает элементы матрицы из консоли.
 //!
 //-------------------------------------------------------------------
-bool getTriangularMatrix( int* triangularMatrix, const size_t Y, const size_t X );
+bool getTriangularMatrix( int** triangularMatrix, const size_t Y, const size_t X );
 
 //------------------------------------------------------------------
 //!
@@ -73,7 +73,7 @@ bool getTriangularMatrix( int* triangularMatrix, const size_t Y, const size_t X 
 //! @brief выводит элементы матрицы в консоли.
 //!
 //-------------------------------------------------------------------
-void printTriangularMatrix( int* triangularMatrix, const size_t Y, const size_t X );
+void printTriangularMatrix( int** triangularMatrix, const size_t Y, const size_t X );
 
 //------------------------------------------------------------------
 //!
@@ -86,7 +86,7 @@ void printTriangularMatrix( int* triangularMatrix, const size_t Y, const size_t 
 //! @brief ищет макисмальный элемент матрицы.
 //!
 //-------------------------------------------------------------------
-int getMaxEl( int* triangularMatrix, const size_t Y, const size_t X );
+int getMaxEl( int** triangularMatrix, const size_t Y, const size_t X );
 
 //------------------------------------------------------------------
 //!
@@ -99,4 +99,8 @@ int getMaxEl( int* triangularMatrix, const size_t Y, const size_t X );
 //! @brief ищет минимальный элемент матрицы.
 //!
 //-------------------------------------------------------------------
-int getMinEl( int* triangularMatrix, const size_t Y, const size_t X );
+int getMinEl( int** triangularMatrix, const size_t Y, const size_t X );
+
+int* pointerRectangularMatrix( int* matrix, int y, const size_t sizeX, int x);
+
+int* poinetrTriangularMatrix( int** triangularMatrix, size_t line, size_t x);

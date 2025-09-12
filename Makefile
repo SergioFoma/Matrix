@@ -17,10 +17,10 @@ OBJECTS= $(SOURCES:.cpp=.obj)
 all: $(EXENAME)
 
 $(EXENAME): $(OBJECTS)
-    $(CXX) $(FLAGS) $^ -o $@
+	$(CXX) $(FLAGS) $^ -o $@
 
 $(OBJECTS): %.obj: %.cpp
-    $(CXX) $(FLAGS) -c $^ -o $@
+	$(CXX) $(FLAGS) -c $^ -o $@
 
 clean:
 	rm -rf $(EXENAME)

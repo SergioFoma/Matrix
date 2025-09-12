@@ -1,10 +1,18 @@
 #include "describeMatrixFunction.h"
 
+int* pointerRectangularMatrix( int* matrix, int y, const size_t sizeX, int x){
+    return matrix + y*sizeX + x;
+}
+
+int* poinetrTriangularMatrix( int** triangularMatrix, size_t line, size_t x){
+    return *(triangularMatrix + line) + x;
+}
+
 bool getMatrix( int* matrix, const size_t sizeY, const size_t sizeX ){
     for ( int y = 0; y < sizeY; y++ ) {
         for ( int x = 0; x < sizeX; x++ ) {
             
-            int count = scanf("%d", ( matrix + y * sizeX + x ) );
+            int count = scanf("%d", pointerRectangularMatrix( matrix, y, sizeX, x ) );
 
             if ( count < 1 ) {
                 printf("\nНе удалось считать элекменты\n");
@@ -19,7 +27,7 @@ void printMatrix( const int* matrix, const size_t sizeY, const size_t sizeX ) {
     for( int y = 0; y < sizeY; y++ ) {
         for ( int x = 0; x < sizeX; x++ ) {
 
-            printf("[%d][%d] = %d ", y, x, *( matrix + y * sizeX + x) );
+            printf("[%d][%d] = %d ", y, x, *pointerRectangularMatrix( (int*)matrix, y, sizeX, x ) );
         }
         printf("\n");
     }
@@ -32,7 +40,7 @@ int getMaxElement( const int* matrix, const size_t sizeY, const size_t sizeX ) {
     for ( int y = 0; y < sizeY; y++ ){
         for ( int x = 0; x < sizeX; x++ ) {
             
-            int number = *( (int*)matrix + y*sizeX + x);
+            int number = *pointerRectangularMatrix( (int*)matrix, y, sizeX, x );
             if ( maximum < number ) {
                 maximum = number;
             }
@@ -49,7 +57,7 @@ int getMinElement( const int* matrix, const size_t sizeY, const size_t sizeX ) {
     for ( int y = 0; y < sizeY; y++ ){
         for ( int x = 0; x < sizeX; x++ ) {
             
-            int number = *( matrix + y*sizeX + x);
+            int number = *pointerRectangularMatrix( (int*)matrix, y, sizeX, x );
             if ( minimum > number ) {
                 minimum = number;
             }
@@ -60,42 +68,43 @@ int getMinElement( const int* matrix, const size_t sizeY, const size_t sizeX ) {
 
 }
 
-bool getTriangularMatrix( int* triangularMatrix, const size_t Y, const size_t X ) {
+bool getTriangularMatrix( int** triangularMatrix, const size_t Y, const size_t X ) {
 
-    size_t count = 0, line = 0, column = 0;
+    size_t line = 0, column = 1;
     for ( line = 0; line < Y; line++ ) {
-        for ( size_t x = 0; x <= column; x++ ) {
+        //int array[]
+        for ( size_t x = 0; x < column; x++ ) {
             
-            if ( scanf("%d", (triangularMatrix + line * X + x) ) < 1 ) {
-                printf("Ошибка считывания\n");
+            if ( scanf("%d", poinetrTriangularMatrix( triangularMatrix, line, x) ) < 1) {
                 return false;
             }
         }
-        ++column;
+        column++;
     }
+
     return true;
 }
 
-void printTriangularMatrix( int* triangularMatrix, const size_t Y, const size_t X ) {
+void printTriangularMatrix( int** triangularMatrix, const size_t Y, const size_t X ) {
 
-    size_t column = 0;
-    for ( size_t line = 0; line < Y; line++) {
-        for ( size_t x = 0; x <= column; x++ ) {
-            printf("[%d][%d] = %d ", line, x, *( triangularMatrix + line * X + x ) );
+    size_t line = 0, column = 1;
+    for ( line = 0; line < Y; line++ ) {
+        for ( size_t x = 0; x < column; x++ ) {
+            printf("[%d][%d] = %d ", line, x, *poinetrTriangularMatrix( triangularMatrix, line, x) );
         }
         column++;
         printf("\n");
     }
 }
 
-int getMaxEl( int* triangularMatrix, const size_t Y, const size_t X ) {
+int getMaxEl( int** triangularMatrix, const size_t Y, const size_t X ) {
 
-    int maxEl = *(triangularMatrix);
+    int maxEl = **(triangularMatrix);
     size_t column = 0;
     for ( size_t line = 0; line < Y; line++) {
         for ( size_t x = 0; x <= column; x++ ) {
             
-            int El = *( triangularMatrix + line * X + x );
+            int El = *poinetrTriangularMatrix( triangularMatrix, line, x);
             if (  El > maxEl ) {
                 maxEl = El;
             }
@@ -106,14 +115,14 @@ int getMaxEl( int* triangularMatrix, const size_t Y, const size_t X ) {
     return maxEl;
 }
 
-int getMinEl( int* triangularMatrix, const size_t Y, const size_t X ) {
+int getMinEl( int** triangularMatrix, const size_t Y, const size_t X ) {
 
-    int minEl = *(triangularMatrix);
+    int minEl = **(triangularMatrix);
     size_t column = 0;
     for ( size_t line = 0; line < Y; line++) {
         for ( size_t x = 0; x <= column; x++ ) {
             
-            int El = *( triangularMatrix + line * X + x );
+            int El = *poinetrTriangularMatrix( triangularMatrix, line, x);
             if (  El < minEl ) {
                 minEl = El;
             }

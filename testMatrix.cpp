@@ -27,21 +27,20 @@ int main() {
     // операции с треугольной матрицей.
 
     const size_t X = 5, Y = 5;
-    int triangularMatrix[ Y ][ X ] = {
-        { 0 },
-        { 0, 0 },
-        { 0, 0, 0 },
-        { 0, 0, 0, 0 },
-        { 0, 0, 0, 0, 0 }
-    };
+    int array_1[1] = {};
+    int array_2[2] = {};
+    int array_3[3] = {};
+    int array_4[4] = {};
+    int array_5[5] = {};
+    int* triangularMatrix[Y]= { array_1, array_2, array_3, array_4, array_5 };
 
     printf("Введите элементы матрицы: \n");
-    if ( getTriangularMatrix( (int*)triangularMatrix, Y, X ) ) {
-        printTriangularMatrix( (int*)triangularMatrix, Y, X );
+    if ( getTriangularMatrix( triangularMatrix, Y, X ) ) {
+        printTriangularMatrix( triangularMatrix, Y, X );
     }
 
-    int maxEl = getMaxEl( (int*)triangularMatrix, Y, X );
-    int minEl = getMinEl( (int*)triangularMatrix, Y, X );
+    int maxEl = getMaxEl( triangularMatrix, Y, X );
+    int minEl = getMinEl( triangularMatrix, Y, X );
 
     printf("\nМаксимальный элемент: %d\n", maxEl );
     printf("\nМинимальный элемент: %d\n", minEl );
