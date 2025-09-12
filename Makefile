@@ -23,4 +23,4 @@ $(OBJECTS): %.obj: %.cpp
 	$(CXX) $(FLAGS) -c $^ -o $@
 
 clean:
-	rm -rf $(EXENAME)
+	rm -rf *.exe *.obj *.log *.dmp
